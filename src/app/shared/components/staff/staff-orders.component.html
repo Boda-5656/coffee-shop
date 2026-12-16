@@ -1,0 +1,82 @@
+<main class="staff-page">
+    <canvas id="staffOrdersCanvas" class="staff-orders-canvas" aria-hidden="true"></canvas>
+    <div class="staff-atmosphere atmosphere-one"></div>
+    <div class="staff-atmosphere atmosphere-two"></div>
+    <header class="staff-header">
+        <div class="welcome"><span class="eyebrow">BREW CO. / STAFF WORKSPACE</span>
+            <h1>Good shift, {{ authService.getCurrentUser()?.name || 'barista' }}.</h1>
+            <p>Keep the bar flowing. Every order is a small moment of magic.</p>
+        </div>
+        <div class="staff-header-actions">
+            <div class="shift-card"><span class="live-dot"></span>
+                <div><strong>On shift</strong><small>Kitchen is live</small></div><i class="fas fa-mug-hot"></i>
+            </div>
+        </div>
+    </header>
+    <section class="shift-stats">
+        <div class="stat-card"><span class="stat-icon violet"><i class="fas fa-layer-group"></i></span>
+            <div><strong>{{ activeOrders }}</strong><small>Active orders</small></div>
+        </div>
+        <div class="stat-card"><span class="stat-icon amber"><i class="fas fa-hourglass-half"></i></span>
+            <div><strong>{{ pendingOrders }}</strong><small>Need attention</small></div>
+        </div>
+        <div class="stat-card"><span class="stat-icon mint"><i class="fas fa-check"></i></span>
+            <div><strong>{{ readyOrders }}</strong><small>Ready to serve</small></div>
+        </div>
+    </section>
+    <div class="section-heading">
+        <div><span class="eyebrow">LIVE QUEUE</span>
+            <h2>Today's orders</h2>
+        </div><span class="queue-note"><i class="fas fa-circle"></i> Updates as orders change</span>
+    </div>
+
+    <section class="status-board" *ngIf="orders.length; else empty">
+        <div class="status-column" *ngFor="let status of statuses">
+            <div class="column-header" [ngClass]="status">
+                <div>
+                    <span class="column-kicker">{{ status | titlecase }}</span>
+                    <strong>{{ getOrdersByStatus(status).length }}</strong>
+                </div>
+                <span class="column-badge">{{ getOrdersByStatus(status).length }}</span>
+            </div>
+
+            <div class="column-orders">
+                <article class="staff-order" *ngFor="let order of getOrdersByStatus(status)">
+                    <div class="order-head">
+                        <div><span class="order-kicker">ORDER</span><strong>#{{ order.orderNumber }}</strong></div>
+                        <span class="order-type">{{ order.orderType }}</span>
+                    </div>
+
+                    <div class="customer">
+                        <h2>{{ order.customerName }}</h2>
+                        <small>{{ order.items.length }} items <span class="dot-separator"></span> {{ order.total | currency:'EGP' }}</small>
+                    </div>
+
+                    <div class="order-items">
+                        <span *ngFor="let item of order.items"><b>{{ item.quantity }}x</b> {{ item.name }}</span>
+                    </div>
+
+                    <div class="order-foot">
+                        <span class="assignment"><i class="fas fa-user"></i> {{ order.assignedStaffName || 'Open station' }}</span>
+                    </div>
+
+                    <div class="order-actions">
+                        <button type="button" class="status-btn" *ngIf="statuses.indexOf(order.status) > 0" (click)="moveStatus(order, 'prev')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="status-btn next" *ngIf="statuses.indexOf(order.status) < statuses.length - 1" (click)="moveStatus(order, 'next')">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <ng-template #empty>
+        <div class="empty"><i class="fas fa-mug-hot"></i>
+            <h2>Quiet counter</h2>
+            <p>New customer orders will appear here.</p>
+        </div>
+    </ng-template>
+</main>

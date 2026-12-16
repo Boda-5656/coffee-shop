@@ -1,0 +1,19 @@
+<div class="global-atmosphere" aria-hidden="true">
+  <div class="global-orb global-orb-purple"></div>
+  <div class="global-orb global-orb-blue"></div>
+  <canvas id="globalAtmosphereCanvas"></canvas>
+</div>
+
+<!-- Navbar (يختفي في صفحة تسجيل الدخول، الموظفين، وكاشير) -->
+<app-nav-bar *ngIf="!isLoginPage && !isStaffPage && !isCashierPage && (!isAdminPage || isCustomerMenuPage)"></app-nav-bar>
+
+<!-- Main Content with Animation -->
+<main class="main-content" [@routeAnimation]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet"></router-outlet>
+</main>
+
+<!-- Footer (يختفي في صفحة تسجيل الدخول) -->
+<app-footer *ngIf="!isLoginPage && !isSystemPage"></app-footer>
+
+<!-- ✅ Basket Component (يظهر فقط في صفحات العميل والموقع) -->
+<app-basket *ngIf="!isLoginPage && !isSystemPage"></app-basket>

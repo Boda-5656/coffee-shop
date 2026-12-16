@@ -1,0 +1,902 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   HOST
+========================================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+
+  --white-color: #f5f5f5;
+  --dark-color: #121212;
+  --primary-color: #1e1e2f;
+  --secondary: #bb86fc;
+  --blue-color: #6bd0ff;
+  --medium-gray-color: #2a2a2a;
+}
+
+/* =========================================================
+   RESET - COMPONENT ONLY
+========================================================= */
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   LOGIN PAGE
+========================================================= */
+
+.login-page {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(187, 134, 252, 0.05),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(107, 208, 255, 0.04),
+      transparent 35%
+    ),
+    #0a0a0f;
+
+  font-family: 'Poppins', sans-serif;
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   CANVAS
+========================================================= */
+
+#bgCanvas {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 0;
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   FLOATING ORBS
+========================================================= */
+
+.orb {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(80px);
+
+  pointer-events: none;
+
+  z-index: 0;
+
+  opacity: 0.4;
+
+  will-change: transform;
+}
+
+/* Purple orb */
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+
+  top: -10%;
+  left: -5%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(187, 134, 252, 0.5),
+      transparent 70%
+    );
+
+  animation:
+    orbFloat1 12s ease-in-out infinite;
+}
+
+/* Blue orb */
+
+.orb-2 {
+  width: 350px;
+  height: 350px;
+
+  right: -5%;
+  bottom: -10%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(107, 208, 255, 0.3),
+      transparent 70%
+    );
+
+  animation:
+    orbFloat2 15s ease-in-out infinite;
+}
+
+/* Small purple orb */
+
+.orb-3 {
+  width: 250px;
+  height: 250px;
+
+  top: 40%;
+  left: 60%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(187, 134, 252, 0.25),
+      transparent 70%
+    );
+
+  animation:
+    orbFloat3 10s ease-in-out infinite;
+}
+
+/* =========================================================
+   ORB ANIMATIONS
+========================================================= */
+
+@keyframes orbFloat1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(60px, 40px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-30px, 80px) scale(0.95);
+  }
+}
+
+@keyframes orbFloat2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(-50px, -60px) scale(1.15);
+  }
+
+  66% {
+    transform: translate(40px, -30px) scale(0.9);
+  }
+}
+
+@keyframes orbFloat3 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-40px, -50px) scale(1.2);
+  }
+}
+
+/* =========================================================
+   LOGIN CONTAINER
+========================================================= */
+
+.login-container {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+  max-width: 420px;
+
+  margin: auto;
+}
+
+/* =========================================================
+   LOGIN FORM / GLASS CARD
+========================================================= */
+
+.login-form {
+  position: relative;
+
+  width: 100%;
+
+  padding: 50px 40px 40px;
+
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.015) 100%
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  overflow: hidden;
+
+  opacity: 0;
+
+  animation:
+    formIn 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* =========================================================
+   FORM GLOW
+========================================================= */
+
+.form-glow {
+  position: absolute;
+
+  top: -100px;
+  left: 50%;
+
+  width: 300px;
+  height: 300px;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(187, 134, 252, 0.35) 0%,
+      rgba(187, 134, 252, 0.1) 50%,
+      transparent 70%
+    );
+
+  filter: blur(50px);
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  animation:
+    glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+/* =========================================================
+   FORM CONTENT
+========================================================= */
+
+.form-content {
+  position: relative;
+
+  z-index: 1;
+}
+
+/* =========================================================
+   FORM ANIMATION
+========================================================= */
+
+@keyframes formIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   COFFEE ICON
+========================================================= */
+
+.form-icon {
+  width: 64px;
+  height: 64px;
+
+  margin: 0 auto 24px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--secondary),
+      var(--blue-color)
+    );
+
+  box-shadow:
+    0 8px 24px rgba(187, 134, 252, 0.35);
+
+  animation:
+    iconIn 0.8s ease forwards 0.2s;
+
+  opacity: 0;
+}
+
+.form-icon svg {
+  width: 28px;
+  height: 28px;
+
+  color: var(--primary-color);
+}
+
+@keyframes iconIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-20deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* =========================================================
+   WELCOME TEXT
+========================================================= */
+
+.welcome-lines {
+  text-align: center;
+
+  margin-bottom: 32px;
+
+  animation:
+    fadeUp 0.7s ease forwards 0.3s;
+
+  opacity: 0;
+}
+
+.welcome-line-1 {
+  margin: 0 0 8px;
+
+  font-size: 2rem;
+  line-height: 1.2;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--secondary),
+      #9f7aea
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+.welcome-line-2 {
+  margin: 0;
+
+  font-size: 0.9rem;
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-weight: 400;
+}
+
+/* =========================================================
+   INPUT AREA
+========================================================= */
+
+.input-area {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 16px;
+
+  margin-bottom: 28px;
+
+  animation:
+    fadeUp 0.7s ease forwards 0.45s;
+
+  opacity: 0;
+}
+
+/* =========================================================
+   INPUT CONTAINER
+========================================================= */
+
+.form-inp {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+
+  padding: 14px 18px;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 14px;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.form-inp:focus-within {
+  background:
+    rgba(255, 255, 255, 0.07);
+
+  border-color:
+    rgba(187, 134, 252, 0.4);
+
+  box-shadow:
+    0 0 20px rgba(187, 134, 252, 0.1);
+}
+
+/* =========================================================
+   INPUT ICON
+========================================================= */
+
+.inp-icon {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  color:
+    rgba(255, 255, 255, 0.4);
+
+  transition:
+    color 0.3s ease;
+}
+
+.form-inp:focus-within .inp-icon {
+  color:
+    var(--secondary);
+}
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.form-inp input {
+  flex: 1;
+
+  min-width: 0;
+
+  width: 100%;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+
+  outline: none;
+
+  color: var(--white-color);
+
+  font-family: 'Poppins', sans-serif;
+
+  font-size: 0.9rem;
+
+  font-weight: 500;
+}
+
+.form-inp input::placeholder {
+  color:
+    rgba(255, 255, 255, 0.3);
+
+  font-weight: 400;
+}
+
+.form-inp input:-webkit-autofill,
+.form-inp input:-webkit-autofill:hover,
+.form-inp input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--white-color);
+
+  -webkit-box-shadow:
+    0 0 0 1000px rgba(20, 20, 28, 0.95) inset;
+
+  transition:
+    background-color 9999s ease-in-out 0s;
+}
+
+/* =========================================================
+   PASSWORD TOGGLE
+========================================================= */
+
+.toggle-password {
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+
+  border: none;
+
+  color:
+    rgba(255, 255, 255, 0.35);
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.toggle-password:hover {
+  color:
+    var(--secondary);
+
+  transform:
+    scale(1.15);
+}
+
+.toggle-password svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================================================
+   SUBMIT BUTTON CONTAINER
+========================================================= */
+
+.submit-button-cvr {
+  margin-bottom: 20px;
+
+  animation:
+    fadeUp 0.7s ease forwards 0.6s;
+
+  opacity: 0;
+}
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+
+.submit-button {
+  position: relative;
+
+  width: 100%;
+
+  padding: 14px 24px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  overflow: hidden;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--secondary),
+      var(--blue-color)
+    );
+
+  color:
+    var(--primary-color);
+
+  font-family:
+    'Poppins',
+    sans-serif;
+
+  font-size: 0.95rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 24px rgba(187, 134, 252, 0.35);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.submit-button::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 100%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+
+  transition:
+    left 0.5s ease;
+}
+
+.submit-button:hover::before {
+  left: 100%;
+}
+
+.submit-button:hover:not(:disabled) {
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 12px 32px rgba(187, 134, 252, 0.5);
+}
+
+.submit-button:active:not(:disabled) {
+  transform:
+    translateY(0);
+}
+
+.submit-button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.submit-button svg {
+  width: 16px;
+  height: 16px;
+
+  position: relative;
+
+  z-index: 1;
+
+  transition:
+    transform 0.3s ease;
+}
+
+.submit-button span {
+  position: relative;
+
+  z-index: 1;
+}
+
+.submit-button:hover:not(:disabled) svg {
+  transform:
+    translateX(4px);
+}
+
+/* =========================================================
+   FORGOT PASSWORD
+========================================================= */
+
+.forgot-pass {
+  text-align: center;
+
+  animation:
+    fadeUp 0.7s ease forwards 0.7s;
+
+  opacity: 0;
+}
+
+.forgot-pass a {
+  position: relative;
+
+  color:
+    rgba(255, 255, 255, 0.35);
+
+  font-size: 0.82rem;
+
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease;
+}
+
+.forgot-pass a::after {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+  bottom: -2px;
+
+  width: 0;
+  height: 1px;
+
+  background:
+    var(--secondary);
+
+  transition:
+    width 0.3s ease;
+}
+
+.forgot-pass a:hover {
+  color:
+    var(--secondary);
+}
+
+.forgot-pass a:hover::after {
+  width: 100%;
+}
+
+/* =========================================================
+   GENERAL ANIMATION
+========================================================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-container {
+    max-width: 100%;
+  }
+
+  .login-form {
+    padding: 40px 28px 32px;
+
+    border-radius: 24px;
+  }
+
+  .form-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .form-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .welcome-line-1 {
+    font-size: 1.7rem;
+  }
+
+  .welcome-line-2 {
+    font-size: 0.82rem;
+  }
+
+  .form-inp {
+    padding: 12px 16px;
+  }
+
+  .orb-1 {
+    width: 280px;
+    height: 280px;
+  }
+
+  .orb-2 {
+    width: 250px;
+    height: 250px;
+  }
+
+  .orb-3 {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .orb,
+  .login-form,
+  .form-glow,
+  .form-icon,
+  .welcome-lines,
+  .input-area,
+  .submit-button-cvr,
+  .forgot-pass {
+    animation: none;
+    opacity: 1;
+  }
+
+  .submit-button,
+  .toggle-password {
+    transition: none;
+  }
+}

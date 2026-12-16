@@ -1,0 +1,86 @@
+<div class="admin-shell">
+    <aside class="admin-sidebar">
+        <div class="brand"><span class="brand-mark"><i class="fas fa-mug-hot"></i></span><span>{{ authService.getCurrentUser()?.name || 'Admin' }}</span></div>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="side-nav"><a class="side-link" routerLink="/admin/categories"><i
+                    class="fas fa-layer-group"></i><span>Categories</span></a><a class="side-link active"
+                routerLink="/admin/items"><i class="fas fa-utensils"></i><span>Menu items</span></a><a class="side-link"
+                routerLink="/home"><i class="fas fa-user-astronaut"></i><span>User Insight</span></a></nav>
+        <div class="sidebar-footer"><span class="status-dot"></span><span>Admin workspace</span></div>
+    </aside>
+    <main class="admin-content">
+        <a class="overview-shortcut" routerLink="/admin/dashboard"><i class="fas fa-chart-pie"></i> Overview</a>
+        <header class="topbar">
+            <div><span class="breadcrumb">MENU MANAGEMENT / ITEMS</span>
+                <h1>Menu items</h1>
+                <p>Select a category to manage only the products inside it.</p>
+            </div>
+            <div class="admin-avatar"><i class="fas fa-user-shield"></i></div>
+        </header>
+        <section class="stats-row">
+            <div class="stat-card"><span class="stat-icon purple"><i class="fas fa-layer-group"></i></span>
+                <div><strong>{{ categories.length }}</strong><span>Categories</span></div>
+            </div>
+            <div class="stat-card"><span class="stat-icon blue"><i class="fas fa-utensils"></i></span>
+                <div><strong>{{ activeCategory?.data?.length || 0 }}</strong><span>Items in selected category</span>
+                </div>
+            </div>
+            <div class="stat-card accent"><span class="stat-icon green"><i class="fas fa-circle-check"></i></span>
+                <div><strong>{{ activeCategory?.name || 'Select' }}</strong><span>Current category</span></div>
+            </div>
+        </section>
+        <section class="workspace-panel">
+            <div class="category-rail">
+                <div class="rail-heading">
+                    <h2>Categories</h2><span>{{ categories.length }}</span>
+                </div><button class="category-option" *ngFor="let category of categories"
+                    [class.active]="selectedCategoryId === category.id" (click)="selectCategory(category.id)"><span
+                        class="category-symbol"><i class="fas" [ngClass]="category.icon"></i></span><span
+                        class="category-details"><strong>{{ category.name }}</strong><small>{{ category.data.length }}
+                            items</small></span><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="items-area">
+                <div class="items-heading">
+                    <div><span class="breadcrumb">SELECTED CATEGORY</span>
+                        <h2>{{ activeCategory?.name || 'Choose a category' }}</h2>
+                    </div><button class="primary-button" type="button" (click)="showAddForm = !showAddForm"
+                        [disabled]="!activeCategory"><i class="fas fa-plus"></i><span>Add item</span></button>
+                </div>
+                <form class="item-form" *ngIf="showAddForm" (ngSubmit)="addItem()">
+                    <div class="form-title"><strong>New menu item</strong><span>Add to {{ activeCategory?.name }}</span>
+                    </div>
+                    <div class="form-grid"><label>Name<input name="name" [(ngModel)]="newItem.name"
+                                placeholder="e.g. Vanilla latte" required /></label><label>Price<input name="price"
+                                type="number" min="1" [(ngModel)]="newItem.price" placeholder="0"
+                                required /></label><label>Discount %<input name="discountPercent" type="number" min="0" max="100" [(ngModel)]="newItem.discountPercent" placeholder="0" /></label><label class="availability-field"><span>Availability</span><input name="available" type="checkbox" [(ngModel)]="newItem.available" /> Available for sale</label><label class="wide">Image path<input name="image"
+                                [(ngModel)]="newItem.image" placeholder="Optional asset path" /></label><label
+                            class="wide">Description<textarea name="description" [(ngModel)]="newItem.description"
+                                rows="2" placeholder="Short item description"></textarea></label></div>
+                    <p class="form-error" *ngIf="formError">{{ formError }}</p><button class="save-button"
+                        type="submit">Save item</button>
+                </form>
+                <div class="item-grid" *ngIf="activeCategory && activeCategory.data.length; else emptyItems">
+                    <article class="item-card" *ngFor="let item of activeCategory.data; trackBy: trackByItemId">
+                        <div class="item-image"><img [src]="item.image" [alt]="item.name" /></div>
+                        <div class="item-info">
+                            <div class="item-top">
+                                <h3>{{ item.name }}</h3><button class="icon-button danger" type="button"
+                                    (click)="deleteItem(item, activeCategory)" title="Delete item"
+                                    aria-label="Delete item"><i class="fas fa-trash-can"></i></button>
+                            </div>
+                            <p>{{ item.description || 'No description added.' }}</p>
+                                <div class="item-bottom"><strong>{{ item.displayPrice || (item.price + ' L.E') }}</strong><button class="availability-button" type="button" [class.unavailable]="item.available === false" (click)="toggleAvailability(item, activeCategory)"><i class="fas" [ngClass]="item.available === false ? 'fa-eye-slash' : 'fa-eye'"></i>{{ item.available === false ? 'Unavailable' : 'Available' }}</button></div>
+                        </div>
+                    </article>
+                </div>
+                <ng-template #emptyItems>
+                    <div class="empty-state"><i class="fas fa-mug-hot"></i>
+                        <h3>{{ activeCategory ? 'No items in this category' : 'Choose a category' }}</h3>
+                        <p>{{ activeCategory ? 'Add the first product using the button above.' : 'Select a category from
+                            the left to view its products.' }}</p>
+                    </div>
+                </ng-template>
+            </div>
+        </section>
+    </main>
+</div>

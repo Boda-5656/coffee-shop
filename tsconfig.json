@@ -1,0 +1,40 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist/out-tsc",
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "sourceMap": true,
+    "declaration": false,
+    "experimentalDecorators": true,
+    "moduleResolution": "bundler",
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "angularCompilerOptions": {
+    "enableIvy": true,
+    "compilationMode": "full"
+  }
+  ,
+  "exclude": [
+    "_restore_tmp",
+    "_restore_tmp*",
+    "**/_restore_tmp*",
+    "_inspect_tmp",
+    "_inspect_tmp*",
+    "**/_inspect_tmp*",
+    "node_modules",
+    "dist",
+    "src/app/core/pipes/language-translate.pipe.ts",
+    "**/*.spec.ts"
+  ]
+}

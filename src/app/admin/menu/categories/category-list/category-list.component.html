@@ -1,0 +1,25 @@
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="brand"><span class="brand-mark"><i class="fas fa-mug-hot"></i></span><span>{{ authService.getCurrentUser()?.name || 'Admin' }}</span></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a class="side-link" routerLink="/admin/dashboard"><i class="fas fa-chart-pie"></i><span>Overview</span></a>
+      <a class="side-link active" routerLink="/admin/categories"><i class="fas fa-layer-group"></i><span>Categories</span></a>
+      <a class="side-link" routerLink="/admin/items"><i class="fas fa-utensils"></i><span>Menu items</span></a>
+      <a class="side-link" routerLink="/home"><i class="fas fa-user-astronaut"></i><span>User Insight</span></a>
+    </nav>
+    <div class="sidebar-footer"><span class="status-dot"></span><span>Admin workspace</span></div>
+  </aside>
+
+  <main class="admin-content">
+    <header class="topbar"><div><span class="breadcrumb">MENU MANAGEMENT / CATEGORIES</span><h1>Categories</h1><p>Organize the sections customers browse in your cafe menu.</p></div><div class="admin-avatar"><i class="fas fa-user-shield"></i></div></header>
+    <section class="stats-row"><div class="stat-card"><span class="stat-icon purple"><i class="fas fa-layer-group"></i></span><div><strong>{{ categories.length }}</strong><span>Total categories</span></div></div><div class="stat-card"><span class="stat-icon blue"><i class="fas fa-list"></i></span><div><strong>{{ categories.length ? categories[0].data.length : 0 }}</strong><span>Items in first category</span></div></div><div class="stat-card accent"><span class="stat-icon green"><i class="fas fa-circle-check"></i></span><div><strong>Live</strong><span>Menu status</span></div></div></section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Menu categories</h2><p>Each category keeps its own items and can be managed independently.</p></div><button class="primary-button" type="button" (click)="showAddForm = !showAddForm"><i class="fas fa-plus"></i><span>Add category</span></button></div>
+      <form class="inline-form" *ngIf="showAddForm" (ngSubmit)="addCategory()"><label for="categoryName">New category name</label><div class="form-line"><input id="categoryName" name="categoryName" [(ngModel)]="newCategoryName" placeholder="e.g. Seasonal drinks" required /><button class="save-button" type="submit">Create category</button></div></form>
+      <div class="category-table" *ngIf="categories.length; else emptyCategories"><div class="table-head"><span>Category</span><span>Items</span><span>Status</span><span></span></div><article class="category-row" *ngFor="let category of categories"><div class="category-name"><span class="category-symbol"><i class="fas" [ngClass]="category.icon"></i></span><div><strong>{{ category.name }}</strong><small>Menu section</small></div></div><span class="item-count">{{ category.data.length }} items</span><span class="live-badge"><span></span>Published</span><button class="icon-button danger" type="button" (click)="deleteCategory(category)" title="Delete category" [attr.aria-label]="'Delete ' + category.name"><i class="fas fa-trash-can"></i></button></article></div>
+      <ng-template #emptyCategories><div class="empty-state"><i class="fas fa-layer-group"></i><h3>No categories yet</h3><p>Create your first menu category to get started.</p></div></ng-template>
+    </section>
+  </main>
+</div>

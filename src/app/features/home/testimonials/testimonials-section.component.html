@@ -1,0 +1,51 @@
+<section class="testimonials-section" id="testimonials">
+  <canvas id="testimonialsBgCanvas"></canvas>
+
+  <!-- Add these 3 orbs (same as login) -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Floating Particles -->
+  <div class="particles">
+    <div class="particle" *ngFor="let p of particles"
+      [style.left.%]="p.left"
+      [style.top.%]="p.top"
+      [style.animationDelay.s]="p.delay"
+      [style.animationDuration.s]="p.duration"
+      [style.width.px]="p.size"
+      [style.height.px]="p.size">
+    </div>
+  </div>
+
+  <h2 class="section-title">
+    <i class="fa-solid fa-comments"></i> {{ languageService.translate('Feedback from Our Customers') }}
+  </h2>
+
+  <div class="section-content">
+    <div class="slider-container swiper">
+      <div class="swiper-wrapper">
+        <div class="testimonial swiper-slide" *ngFor="let item of Testimoniales">
+          <div class="testimonial-card">
+            <div class="card-glow"></div>
+            
+            <div class="avatar-shell">
+              <img [src]="item.image" [alt]="item.name" class="user-image">
+            </div>
+            
+            <div class="testimonial-content">
+              <div class="quote-mark">“</div>
+              <p class="feedback">{{ item.feedback }}</p>
+              <h3 class="name">{{ item.name }}</h3>
+              <span class="customer-tag">{{ languageService.translate('Happy Customer') }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,328 @@
+<!-- =========================
+     FLOATING BASKET BUTTON
+========================= -->
+<div class="basket-button-wrapper">
+  <button
+    class="basket-toggle-btn"
+    type="button"
+    (click)="toggleBasket()"
+    [class.active]="isOpen"
+    [attr.title]="languageService.translate('Your Basket')"
+    [attr.aria-label]="languageService.translate('Your Basket')"
+  >
+    <span class="basket-icon">
+      <i class="fa-solid fa-basket-shopping"></i>
+    </span>
+
+    <span
+      class="badge"
+      *ngIf="itemCount$ | async as count"
+      [hidden]="count === 0"
+    >
+      {{ count }}
+    </span>
+
+    <span class="button-glow"></span>
+  </button>
+</div>
+
+
+<!-- =========================
+     DARK OVERLAY
+========================= -->
+<div
+  class="basket-overlay"
+  [class.open]="isOpen"
+  (click)="closeBasket()"
+></div>
+
+
+<!-- =========================
+     BASKET SIDEBAR
+========================= -->
+<aside
+  class="basket-sidebar"
+  [class.open]="isOpen"
+  #basketSidebar
+  [attr.aria-label]="languageService.translate('Your Basket')"
+>
+
+  <!-- Background effects -->
+  <div class="sidebar-glow sidebar-glow-1"></div>
+  <div class="sidebar-glow sidebar-glow-2"></div>
+  <div class="noise-overlay"></div>
+
+
+  <!-- =========================
+       HEADER
+  ========================= -->
+  <header class="basket-header">
+
+    <div class="header-title">
+
+      <div class="header-icon">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </div>
+
+      <div>
+        <h2>{{ languageService.translate('Your Basket') }}</h2>
+
+        <p>
+          <ng-container *ngIf="itemCount$ | async as count">
+            {{ count }} {{ languageService.translate(count === 1 ? 'item' : 'items') }}
+          </ng-container>
+        </p>
+      </div>
+
+    </div>
+
+
+    <button
+      class="close-btn"
+      type="button"
+      (click)="closeBasket()"
+      [attr.aria-label]="languageService.translate('Close')"
+      [attr.title]="languageService.translate('Close')"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+  </header>
+
+
+  <!-- =========================
+       ITEMS AREA
+  ========================= -->
+  <section class="basket-items-container">
+
+    <ng-container *ngIf="basketItems$ | async as items">
+
+
+      <!-- =========================
+           EMPTY BASKET
+      ========================= -->
+      <div
+        class="empty-basket"
+        *ngIf="items.length === 0"
+      >
+
+        <div class="empty-icon-wrapper">
+          <div class="empty-icon-ring"></div>
+
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+
+        <h3>{{ languageService.translate('Your basket is empty') }}</h3>
+
+        <p>
+          {{ languageService.translate("Looks like you haven't added anything yet.") }}
+        </p>
+
+        <small>
+          {{ languageService.translate('Discover something delicious from our menu.') }}
+        </small>
+
+
+        <button
+          class="btn-explore-menu"
+          type="button"
+          (click)="goToMenu()"
+        >
+          <span>{{ languageService.translate('Explore Menu') }}</span>
+
+          <span class="btn-icon">
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </button>
+
+      </div>
+
+
+      <!-- =========================
+           ITEMS
+      ========================= -->
+      <div
+        class="items-list"
+        *ngIf="items.length > 0"
+      >
+
+        <article
+          class="basket-item"
+          *ngFor="let item of items; trackBy: trackByItemId"
+        >
+
+          <!-- Spotlight -->
+          <div class="card-spotlight"></div>
+
+
+          <!-- Image -->
+          <div
+            class="item-image"
+            *ngIf="item.image"
+          >
+            <img
+              [src]="item.image"
+              [alt]="languageService.translate(item.name)"
+            />
+
+            <div class="image-shine"></div>
+          </div>
+
+
+          <!-- Details -->
+          <div class="item-details">
+
+            <div class="item-top">
+
+              <div>
+                <h3 class="item-name">
+                  {{ languageService.translate(item.name) }}
+                </h3>
+
+                <p class="item-price">
+                  {{ item.price | currency:'EGP' }}
+                </p>
+              </div>
+
+
+              <!-- Remove -->
+              <button
+                class="remove-btn"
+                type="button"
+                (click)="removeItem(item.id)"
+                [attr.title]="languageService.translate('Remove item')"
+                [attr.aria-label]="languageService.translate('Remove item')"
+              >
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+
+            </div>
+
+
+            <!-- Quantity -->
+            <div class="item-bottom">
+
+              <div class="quantity-controls">
+
+                <button
+                  class="qty-btn"
+                  type="button"
+                  (click)="decreaseQuantity(item)"
+                  [attr.aria-label]="languageService.translate('Decrease quantity')"
+                >
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+
+
+                <input
+                  class="qty-input"
+                  type="number"
+                  min="1"
+                  [(ngModel)]="item.quantity"
+                  (change)="updateQuantity(item.id, item.quantity)"
+                  [attr.aria-label]="languageService.translate('Quantity')"
+                />
+
+
+                <button
+                  class="qty-btn"
+                  type="button"
+                  (click)="increaseQuantity(item)"
+                  [attr.aria-label]="languageService.translate('Increase quantity')"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+
+              </div>
+
+
+              <div class="subtotal">
+                <span>{{ languageService.translate('Subtotal') }}</span>
+
+                <strong>
+                  {{ item.price * item.quantity | currency:'EGP' }}
+                </strong>
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </ng-container>
+
+  </section>
+
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+  <footer class="basket-footer">
+
+    <div class="total-section">
+
+      <div class="total-row">
+
+        <span class="total-label">
+          {{ languageService.translate('Total Amount') }}
+        </span>
+
+        <span
+          class="total-price"
+          *ngIf="totalPrice$ | async as total"
+        >
+          {{ total | currency:'EGP' }}
+        </span>
+
+      </div>
+
+      <div class="total-line">
+        <span></span>
+      </div>
+
+    </div>
+
+
+    <ng-container *ngIf="basketItems$ | async as items">
+
+      <!-- Checkout -->
+      <button
+        *ngIf="items.length > 0"
+        class="btn btn-order"
+        type="button"
+        (click)="submitOrder()"
+      >
+
+        <span>
+          {{ languageService.translate('Proceed to Checkout') }}
+        </span>
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+      </button>
+
+
+      <!-- Clear -->
+      <button
+        *ngIf="items.length > 0"
+        class="btn btn-clear"
+        type="button"
+        (click)="clearBasket()"
+      >
+
+        <i class="fa-solid fa-trash-can"></i>
+
+        <span>
+          {{ languageService.translate('Clear Basket') }}
+        </span>
+
+      </button>
+
+    </ng-container>
+
+  </footer>
+
+</aside>

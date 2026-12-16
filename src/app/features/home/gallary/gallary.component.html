@@ -1,0 +1,25 @@
+<section class="gallery-section" id="gallery">
+  
+  <!-- 1. Login-Style Background Elements -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <canvas id="galleryBgCanvas"></canvas>
+
+  <!-- 2. Gallery Content (Sits above background) -->
+  <div class="gallery-content">
+    <h2 class="section-title">
+      <i class="bi bi-card-image"></i> {{ languageService.translate('Gallery') }}
+    </h2>
+    
+    <div class="gallery-list">
+      <div class="gallery-item" *ngFor="let item of Images">
+        <img [src]="item.img" [alt]="languageService.translate('Gallery Image')" class="gallery-image">
+        <div class="overlay">
+          <span>{{ languageService.translate('View') }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>

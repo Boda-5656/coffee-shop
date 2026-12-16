@@ -1,0 +1,61 @@
+<section class="about-section" id="about" (mousemove)="onMouseMove($event)" (mouseleave)="onMouseLeave()">
+  <!-- Animated gradient orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Canvas particle network -->
+  <canvas id="aboutCanvas"></canvas>
+
+  <div class="section-content" [style.transform]="cardTransform">
+
+    <!-- 3D Flip Card -->
+    <div class="about-image-wrapper">
+      <div class="card">
+        <!-- Front: Original Photo -->
+        <img src="assets/images/about-image.jpg" [alt]="languageService.translate('About Us')" class="card__image">
+
+        <!-- Back: Discover More Content -->
+        <div class="card__content">
+          <p class="card__title">{{ languageService.translate('Our Coffee Story') }}</p>
+          <p class="card__description">
+            {{ languageService.translate('We roast every bean with passion and serve every cup with care. From the first sip to the last smile, our mission is to make your coffee journey memorable.') }}
+          </p>
+          <div class="card__stats">
+            <div class="stat">
+              <span class="stat-value">15+</span>
+              <span class="stat-label">{{ languageService.translate('Years') }}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">50K</span>
+              <span class="stat-label">{{ languageService.translate('Clients') }}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">{{ languageService.translate('Organic') }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-details">
+      <h2 class="section-title">
+        <span class="title-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+            <line x1="6" y1="1" x2="6" y2="4"/>
+            <line x1="10" y1="1" x2="10" y2="4"/>
+            <line x1="14" y1="1" x2="14" y2="4"/>
+          </svg>
+        </span>
+        {{ languageService.translate('About Us') }}
+      </h2>
+      <p class="title">
+        {{ languageService.translate('We are a team of coffee enthusiasts dedicated to bringing you the best coffee experience. Our beans are sourced from the finest plantations worldwide, and our baristas are trained to perfection. Come experience the magic of coffee with us!') }}
+      </p>
+
+    </div>
+  </div>
+</section>

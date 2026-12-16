@@ -1,0 +1,43 @@
+<div class="team-page">
+  <canvas id="teamCanvas" aria-hidden="true"></canvas>
+  <header class="team-header">
+    <div class="team-heading">
+      <span class="eyebrow">BREW ADMIN / PEOPLE & ACCESS</span>
+      <h1>Build your dream team.</h1>
+      <p>Manage every shift, role, and secret handshake from one calm workspace.</p>
+    </div>
+    <div class="header-actions">
+      <span class="account-name"><i class="fas fa-user"></i>{{ authService.getCurrentUser()?.name || 'Admin' }}</span>
+      <button class="back-button" type="button" (click)="backToSystem()" title="Back to dashboard"><i class="fas fa-arrow-left"></i><span>Back to system</span></button>
+      <button class="primary-button" type="button" (click)="showForm = !showForm"><i class="fas fa-user-plus"></i>{{ showForm ? 'Close form' : 'Add team member' }}</button>
+    </div>
+  </header>
+  <section class="team-intro">
+    <div class="intro-icon"><i class="fas fa-people-group"></i></div>
+    <div><span class="eyebrow">TEAM PULSE</span><h2>{{ users.length }} people keeping the coffee moving</h2><p>Passwords are visible only to the owner when needed.</p></div>
+    <i class="fas fa-arrow-trend-up intro-deco"></i>
+  </section>
+  <form class="member-form" *ngIf="showForm" (ngSubmit)="addUser()">
+    <div class="form-heading"><div><span class="eyebrow">{{ editingUserId !== null ? 'EDIT PROFILE' : 'NEW PROFILE' }}</span><h2>{{ editingUserId !== null ? 'Tune teammate access' : 'Invite a new teammate' }}</h2></div><i class="fas fa-sparkles"></i></div>
+    <div class="form-grid">
+      <label>Name<input name="name" [(ngModel)]="newUser.name" required /></label>
+      <label>Username<input name="username" [(ngModel)]="newUser.username" required /></label>
+      <label>Password<div class="password-field"><input name="password" [type]="passwordFieldType" [(ngModel)]="newUser.password" minlength="6" required /><button class="password-toggle" type="button" (click)="togglePasswordVisibility()" [attr.aria-label]="passwordFieldType === 'password' ? 'Show password' : 'Hide password'"><i class="fas" [ngClass]="passwordFieldType === 'password' ? 'fa-eye' : 'fa-eye-slash'"></i></button></div></label>
+      <label>Role<select name="role" [(ngModel)]="newUser.role"><option value="manager">Manager</option><option value="staff">Staff</option><option value="cashier">Cashier</option></select></label>
+    </div>
+    <p class="error" *ngIf="formError">{{ formError }}</p>
+    <div class="form-actions"><button class="save-button" type="submit"><i class="fas" [ngClass]="editingUserId !== null ? 'fa-floppy-disk' : 'fa-user-check'"></i>{{ editingUserId !== null ? 'Save changes' : 'Create account' }}</button><button class="cancel-button" type="button" *ngIf="editingUserId !== null" (click)="cancelEdit()">Cancel</button></div>
+  </form>
+  <section class="members">
+    <article class="member-card" *ngFor="let user of users" [class.owner-card]="user.role === 'owner'">
+      <span class="avatar"><i class="fas" [ngClass]="user.role === 'owner' ? 'fa-crown' : user.role === 'manager' ? 'fa-user-tie' : user.role === 'cashier' ? 'fa-cash-register' : 'fa-user'"></i></span>
+      <div class="member-info"><div class="member-name"><h2>{{ user.name }}</h2><span class="role">{{ user.role }}</span></div><p>{{ '@' + user.username }}</p>
+        <div class="member-password" *ngIf="authService.isOwner() && user.role !== 'owner'"><i class="fas fa-key"></i><span>{{ visiblePasswords.has(user.id) ? user.password : '********' }}</span><button type="button" class="password-reveal" (click)="toggleUserPassword(user.id)" [attr.aria-label]="visiblePasswords.has(user.id) ? 'Hide password' : 'Show password'"><i class="fas" [ngClass]="visiblePasswords.has(user.id) ? 'fa-eye-slash' : 'fa-eye'"></i></button></div>
+      </div>
+      <span class="account-status" [class.offline]="!user.active"><i class="fas fa-circle"></i>{{ user.active ? 'Active' : 'Disabled' }}</span>
+      <button class="icon-button edit-button" *ngIf="user.role !== 'owner'" type="button" (click)="editUser(user)" title="Edit team member"><i class="fas fa-pen"></i></button>
+      <button class="icon-button" *ngIf="user.role !== 'owner' && user.active" type="button" (click)="deactivate(user)" title="Disable account"><i class="fas fa-user-slash"></i></button>
+      <button class="icon-button danger" *ngIf="user.role !== 'owner'" type="button" (click)="delete(user)" title="Delete account"><i class="fas fa-trash"></i></button>
+    </article>
+  </section>
+</div>

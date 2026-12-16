@@ -1,0 +1,80 @@
+@media (max-width: 600px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    flex: 0 0 auto;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .brand {
+    justify-content: flex-start;
+    padding: 0 4px 8px;
+    font-size: 16px;
+  }
+
+  .brand > span:last-child,
+  .side-link span {
+    display: inline;
+  }
+
+  .workspace-label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .side-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+
+  .side-link {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    gap: 7px;
+    min-height: 44px;
+    padding: 10px 11px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .side-link i {
+    width: auto;
+  }
+
+  .side-link.active {
+    box-shadow: inset 0 3px #bb86fc;
+  }
+
+  .admin-content {
+    min-width: 0;
+    padding: 20px 12px;
+  }
+
+  .team-page {
+    padding: 24px 12px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .back-button,
+  .primary-button,
+  .save-button,
+  .cancel-button {
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .form-grid input,
+  .form-grid select {
+    min-height: 44px;
+  }
+}

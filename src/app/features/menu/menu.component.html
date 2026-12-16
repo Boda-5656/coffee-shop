@@ -1,0 +1,127 @@
+<div class="menu-page" [class.is-arabic]="languageService.currentLanguage === 'ar'">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <canvas id="menuBgCanvas"></canvas>
+  <div class="vignette"></div>
+
+  <div class="catalog-stage" [class.opened]="isMenuOpen" [class.product-view]="isProductView">
+    <div class="book-3d">
+      
+      <div class="book-cover">
+        <div class="cover-depth"></div>
+        <div class="cover-light"></div>
+        <div class="cover-texture"></div>
+        <div class="cover-vignette"></div>
+        <div class="cover-gloss"></div>
+        <div class="cover-frame">
+          <div class="frame-corner corner-tl"></div>
+          <div class="frame-corner corner-tr"></div>
+          <div class="frame-corner corner-bl"></div>
+          <div class="frame-corner corner-br"></div>
+        </div>
+        <div class="cover-content">
+          <div class="hero-logo">
+            <div class="logo-ring ring-1"></div>
+            <div class="logo-ring ring-2"></div>
+            <i class="fas fa-mug-hot"></i>
+          </div>
+          <span class="cover-brand">THE BREW CO.</span>
+          <h1 class="hero-title">{{ languageService.translate('The Brew') }}</h1>
+          <p class="hero-subtitle">{{ languageService.translate('PREMIUM COFFEE SELECTION') }}</p>
+          <div class="title-underline">
+            <span class="line"></span>
+            <div class="underline-bean"></div>
+            <span class="line"></span>
+          </div>
+          <button type="button" class="explore-btn" (click)="openMenu()" [disabled]="isMenuOpen">
+            <span>{{ languageService.translate('Explore Catalog') }}</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="book-spine">
+        <div class="spine-inner">
+          <i class="fas fa-mug-hot spine-icon"></i>
+          <span class="spine-text">{{ languageService.translate('COFFEE MENU') }}</span>
+          <div class="spine-bean"></div>
+        </div>
+      </div>
+
+      <div class="book-inside-pages">
+        
+        <!-- Categories List -->
+        <div class="book-page page-left">
+          <div class="paper-texture"></div>
+          <div class="page-watermark">M</div>
+          <div class="left-content">
+            <span class="page-logo">THE BREW CO.</span>
+            <h2 class="page-title">{{ languageService.translate('Our Categories') }}</h2>
+            <p class="page-desc">{{ languageService.translate('Discover our carefully curated selection of premium coffee and delicious items.') }}</p>
+            <div class="categories-list">
+              <button type="button" class="category-item" *ngFor="let cat of categories" [class.active]="activeCategory?.id === cat.id" [attr.aria-pressed]="activeCategory?.id === cat.id" (click)="selectCategory(cat.id); $event.stopPropagation()">
+                <div class="cat-icon"><i class="fas" [ngClass]="cat.icon"></i></div>
+                <div class="cat-text">
+                  <h4>{{ languageService.translate(cat.name) }}</h4>
+                  <p>{{ cat.data?.length || 0 }} {{ languageService.translate('items available') }}</p>
+                </div>
+                <i class="fas fa-chevron-right cat-arrow"></i>
+              </button>
+            </div>
+            <div class="no-categories" *ngIf="categories.length === 0">
+              <i class="fas fa-mug-hot"></i>
+              <p>{{ languageService.translate('No categories available.') }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products List -->
+        <div class="book-page page-right">
+          <div class="paper-texture"></div>
+          <div class="page-watermark">C</div>
+          <button type="button" class="close-menu-btn" (click)="closeMenu()" [attr.aria-label]="languageService.translate('Close menu')">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="right-content">
+            <div class="menu-heading">
+              <button type="button" class="back-btn" (click)="backToCategories()">
+                <i class="fas fa-arrow-left"></i>
+              </button>
+              <div>
+                <span class="menu-heading-small">{{ languageService.translate('OUR SELECTION') }}</span>
+                <h2 class="page-title">{{ languageService.translate(activeCategory?.name || 'Menu') }}</h2>
+                <div class="heading-line"></div>
+              </div>
+            </div>
+            <div class="cards-grid">
+              <div class="premium-card" *ngFor="let item of activeCategory?.data; trackBy: trackByItemId">
+                <div class="card-image">
+                  <img [src]="item.image" [alt]="languageService.translate(item.name)" loading="lazy" (error)="onImageError($event)" />
+                  <div class="image-overlay"></div>
+                </div>
+                <div class="card-content">
+                  <h3 class="coffee-name">{{ languageService.translate(item.name) }}</h3>
+                  <p class="coffee-desc">{{ languageService.translate(item.description) }}</p>
+                  <div class="card-footer">
+                    <span class="price">{{ item.displayPrice }}</span>
+                    <button type="button" class="add-cart-btn" (click)="addToCart(item)" [disabled]="item.available === false">
+                      <i class="fas fa-plus"></i>
+                      <span>{{ languageService.translate(item.available === false ? 'Unavailable' : 'Add') }}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="no-items" *ngIf="activeCategory && (!activeCategory.data || activeCategory.data.length === 0)">
+                <div class="no-items-icon"><i class="fas fa-mug-hot"></i></div>
+                <h3>{{ languageService.translate('No items available') }}</h3>
+                <p>{{ languageService.translate('There are currently no products in this category.') }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

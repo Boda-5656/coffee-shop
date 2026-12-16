@@ -1,0 +1,61 @@
+<!-- 1. EXACT LOGIN PAGE BACKGROUND -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<canvas id="contactBgCanvas"></canvas>
+
+<section class="contact-section" id="contact">
+  <div class="contact-container">
+    <h2 class="section-title">
+      <i class="fa-solid fa-paper-plane"></i> {{ languageService.translate('Get In Touch') }}
+    </h2>
+    
+    <div class="contact-wrapper">
+      <!-- Left: Contact Info -->
+      <div class="contact-info-card">
+        <h3>{{ languageService.translate("Let's Start a Conversation") }}</h3>
+        <p class="info-desc">{{ languageService.translate("Have a question or want to work together? We'd love to hear from you. Reach out through any of the channels below.") }}</p>
+        
+        <ul class="contact-info-list">
+          <li class="contact-info-item" *ngFor="let item of contact">
+            <div class="icon-box">
+              <i [class]="item.icon" aria-hidden="true"></i>
+            </div>
+            <div class="info-text">
+                <span class="info-label">{{ languageService.translate(item.label) }}</span>
+                <a *ngIf="item.href; else contactText" [href]="item.href">{{ item.description }}</a>
+                <ng-template #contactText><p>{{ languageService.translate(item.description) }}</p></ng-template>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: Contact Form (3D Tilt Target) -->
+      <div class="contact-form-card" #formCard>
+        <form (ngSubmit)="submitForm()" class="contact-form">
+          <div class="input-group">
+            <i class="fa-solid fa-user input-icon" aria-hidden="true"></i>
+            <input name="name" [(ngModel)]="name" type="text" autocomplete="name" [attr.aria-label]="languageService.translate('Your Name')" [placeholder]="languageService.translate('Your Name')" class="form-input" required>
+          </div>
+
+          <div class="input-group">
+            <i class="fa-solid fa-envelope input-icon" aria-hidden="true"></i>
+            <input name="email" [(ngModel)]="email" type="email" autocomplete="email" [attr.aria-label]="languageService.translate('Your Email')" [placeholder]="languageService.translate('Your Email')" class="form-input" required>
+          </div>
+
+          <div class="input-group">
+            <i class="fa-solid fa-message input-icon" aria-hidden="true"></i>
+            <textarea name="message" [(ngModel)]="message" [attr.aria-label]="languageService.translate('Your Message')" [placeholder]="languageService.translate('Your Message')" class="form-input" rows="5" required></textarea>
+          </div>
+
+          <p class="submission-notice" *ngIf="submissionNotice" role="status" aria-live="polite">{{ submissionNotice }}</p>
+          <button type="submit" class="submit-btn">
+            <span>{{ languageService.translate('Send Message') }}</span>
+            <i class="fa-solid fa-arrow-right"></i>
+            <div class="btn-shine"></div>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

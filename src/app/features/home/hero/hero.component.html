@@ -1,0 +1,74 @@
+<section class="hero-section" id="home">
+  <!-- Animated gradient orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Canvas particle network (same as login) -->
+  <canvas id="heroCanvas"></canvas>
+
+  <div class="section-content">
+
+    <div class="hero-details">
+      <div class="coffee-deco">
+        <div class="deco-line"></div>
+        <svg class="deco-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+          <line x1="6" y1="1" x2="6" y2="4"/>
+          <line x1="10" y1="1" x2="10" y2="4"/>
+          <line x1="14" y1="1" x2="14" y2="4"/>
+        </svg>
+        <div class="deco-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="deco-line"></div>
+      </div>
+
+      <h2 class="title">
+        <span class="title-welcome">{{ language === 'en' ? 'Welcome to' : 'مرحبًا بك في' }}</span>
+        <span class="title-paradise">{{ language === 'en' ? 'Coffee Paradise' : 'جنة القهوة' }}</span>
+      </h2>
+
+      <h3 class="subtitle">{{ language === 'en' ? 'Make your day great with our special coffee!' : 'اجعل يومك أجمل مع قهوتنا المميزة!' }}</h3>
+
+      <p class="description">
+        {{ language === 'en' ? 'Enjoy the best coffee experience with us. Every cup is crafted with love and care using premium beans from around the world.' : 'استمتع بأفضل تجربة للقهوة معنا. نحضّر كل فنجان بعناية وشغف باستخدام حبوب ممتازة من أنحاء العالم.' }}
+      </p>
+
+      <div class="buttons">
+        <a href="/menu" class="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+            <line x1="6" y1="1" x2="6" y2="4"/>
+            <line x1="10" y1="1" x2="10" y2="4"/>
+            <line x1="14" y1="1" x2="14" y2="4"/>
+          </svg>
+          {{ language === 'en' ? 'Order Now' : 'اطلب الآن' }}
+        </a>
+        <a href="/contact" class="button2">{{ language === 'en' ? 'Contact Us' : 'تواصل معنا' }}</a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <div class="orbit-ring orbit-ring-1"></div>
+      <div class="orbit-ring orbit-ring-2"></div>
+      <div class="orbit-dot dot-1"></div>
+      <div class="orbit-dot dot-2"></div>
+      <div class="orbit-dot dot-3"></div>
+      <div class="orbit-dot dot-4"></div>
+      <div class="platform-glow"></div>
+
+<model-viewer
+  src="assets/models/10f5ca2f-717a-45f6-b7e3-f08d3f3c6039/base_basic_shaded.glb"
+  camera-controls
+  auto-rotate
+  auto-rotate-delay="2000" 
+  shadow-intensity="2"
+  exposure="1.2">
+</model-viewer>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,40 @@
+{
+  "name": "coffee",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test --watch=false --browsers=ChromeHeadless"
+  },
+  "dependencies": {
+    "@angular/animations": "19.1.7",
+    "@angular/common": "19.1.7",
+    "@angular/compiler": "19.1.7",
+    "@angular/core": "19.1.7",
+    "@angular/forms": "19.1.7",
+    "@angular/platform-browser": "19.1.7",
+    "@angular/platform-browser-dynamic": "19.1.7",
+    "@angular/router": "19.1.7",
+    "@fortawesome/fontawesome-free": "^6.6.0",
+    "@google/model-viewer": "^4.3.1",
+    "rxjs": "7.6.0",
+    "swiper": "^11.2.10",
+    "tslib": "2.3.0",
+    "zone.js": "0.15.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "19.1.7",
+    "@angular/cli": "19.1.7",
+    "@angular/compiler-cli": "19.1.7",
+    "@types/jasmine": "^6.0.0",
+    "jasmine-core": "^4.6.0",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-coverage": "^2.0.0",
+    "karma-jasmine": "^5.0.0",
+    "karma-jasmine-html-reporter": "^1.4.0",
+    "typescript": "5.7.3"
+  }
+}

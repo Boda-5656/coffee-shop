@@ -1,0 +1,237 @@
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+
+<div
+  class="navbar-container"
+  [class.menu-is-open]="isMenuOpen"
+>
+
+  <!-- ==========================================================
+       BACKDROP
+       Everything behind the mobile menu becomes blurred/dark.
+  =========================================================== -->
+
+  <div
+    class="menu-backdrop"
+    [class.active]="isMenuOpen"
+    (click)="closeMenu()"
+    aria-hidden="true">
+  </div>
+
+
+  <!-- ==========================================================
+       NAVBAR
+  =========================================================== -->
+
+  <nav
+    class="navbar"
+    [class.menu-open]="isMenuOpen"
+    aria-label="Main navigation"
+  >
+
+    <!-- ========================================================
+         LOGO
+    ========================================================= -->
+
+    <a
+      class="logo-text"
+      routerLink="/home"
+      (click)="closeMenu()"
+      aria-label="Coffee Home"
+    >
+
+      <span
+        class="logo-icon"
+        aria-hidden="true"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+
+          <path d="M4 8h13a2 2 0 0 1 2 2v1a3 3 0 0 1-3 3h-1"/>
+
+          <path d="M4 8v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/>
+
+          <path
+            d="M8 3c0 1-1 1.2-1 2.2S8 6.4 8 6.4"
+            opacity="0.7"
+          />
+
+          <path
+            d="M12 3c0 1-1 1.2-1 2.2s1 1.2 1 2.2"
+            opacity="0.7"
+          />
+
+        </svg>
+
+      </span>
+
+      <span class="logo-highlight">
+        Coffee
+      </span>
+
+    </a>
+
+
+    <!-- ========================================================
+         DESKTOP / MOBILE MENU
+    ========================================================= -->
+
+    <ul
+      class="nav-menu"
+      [class.mobile-visible]="isMenuOpen"
+      role="menubar"
+      [attr.aria-hidden]="!isMenuOpen && false"
+    >
+
+      <!-- CLOSE BUTTON -->
+      <li class="mobile-close-wrapper">
+
+        <button
+          type="button"
+          class="menu-button close-button"
+          (click)="closeMenu()"
+          aria-label="Close navigation menu"
+        >
+
+          <i class="fas fa-xmark"></i>
+
+        </button>
+
+      </li>
+
+
+      <!-- NAVIGATION ITEMS -->
+
+      <ng-container *ngFor="let item of Navbar; trackBy: trackBySection">
+      <li
+        class="nav-item"
+        *ngIf="isVisible(item)"
+        role="none"
+      >
+
+        <a
+          class="nav-link"
+          [routerLink]="item.navSection"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeMenu()"
+          role="menuitem"
+        >
+
+          <i
+            class="nav-icon fas"
+            [ngClass]="item.icon"
+          ></i>
+
+          <span>
+            {{ navLabel(item.navName) }}
+          </span>
+
+        </a>
+
+      </li>
+      </ng-container>
+
+
+      <!-- ======================================================
+           MOBILE LOGOUT
+      ======================================================= -->
+
+      <li
+        class="mobile-logout"
+        *ngIf="showLogout"
+      >
+
+        <button
+          type="button"
+          class="logout-btn organized-logout"
+          (click)="logout()"
+        >
+
+          <i class="fas fa-right-from-bracket"></i>
+
+          <span></span>
+
+        </button>
+
+      </li>
+
+    </ul>
+
+
+    <!-- ========================================================
+         DESKTOP LOGOUT
+    ========================================================= -->
+
+    <button
+      type="button"
+      class="logout-btn organized-logout desktop-logout"
+      (click)="logout()"
+      *ngIf="showLogout"
+    >
+
+      <i class="fas fa-right-from-bracket"></i>
+
+      <span class="logout-text"></span>
+
+    </button>
+
+
+    <div class="language-switch" role="group" aria-label="Select language">
+      <button
+        type="button"
+        class="language-option"
+        [class.active]="language === 'en'"
+        [attr.aria-pressed]="language === 'en'"
+        aria-label="English"
+        (click)="selectLanguage('en')"
+      >
+        <img class="language-flag" src="assets/images/flags/usa.svg" alt="" aria-hidden="true" />
+        <span class="language-label-full">English</span>
+        <span class="language-label-short">EN</span>
+      </button>
+      <button
+        type="button"
+        class="language-option"
+        [class.active]="language === 'ar'"
+        [attr.aria-pressed]="language === 'ar'"
+        aria-label="العربية"
+        (click)="selectLanguage('ar')"
+      >
+        <img class="language-flag" src="assets/images/flags/egypt.svg" alt="" aria-hidden="true" />
+        <span class="language-label-full">العربية</span>
+        <span class="language-label-short">عربي</span>
+      </button>
+    </div>
+
+
+    <!-- ========================================================
+         BURGER BUTTON
+    ========================================================= -->
+
+    <button
+      type="button"
+      class="menu-button burger-button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-label="Open navigation menu"
+    >
+
+      <i
+        class="fas"
+        [ngClass]="isMenuOpen ? 'fa-xmark' : 'fa-bars'"
+      ></i>
+
+    </button>
+
+  </nav>
+
+</div>

@@ -1,0 +1,215 @@
+<main class="cashier-shell">
+  <div class="cashier-ambient ambient-one"></div>
+  <div class="cashier-ambient ambient-two"></div>
+
+  <header class="cashier-header">
+    <div class="title-block">
+      <span class="eyebrow">{{ languageService.translate('BREW CO. / CASHIER') }}</span>
+      <h1>{{ languageService.translate('Good day,') }} {{ currentUserName }}.</h1>
+      <p>{{ languageService.translate('Manage the till, confirm payments, and keep the queue moving.') }}</p>
+    </div>
+    <div class="cashier-language-switch" role="group" aria-label="Select language">
+      <button type="button" class="cashier-language-option" [class.active]="languageService.currentLanguage === 'en'" [attr.aria-pressed]="languageService.currentLanguage === 'en'" aria-label="English" (click)="selectLanguage('en')">
+        <img class="cashier-language-flag" src="assets/images/flags/usa.svg" alt="" aria-hidden="true" /><span class="cashier-language-label-full">English</span><span class="cashier-language-label-short">EN</span>
+      </button>
+      <button type="button" class="cashier-language-option" [class.active]="languageService.currentLanguage === 'ar'" [attr.aria-pressed]="languageService.currentLanguage === 'ar'" aria-label="العربية" (click)="selectLanguage('ar')">
+        <img class="cashier-language-flag" src="assets/images/flags/egypt.svg" alt="" aria-hidden="true" /><span class="cashier-language-label-full">العربية</span><span class="cashier-language-label-short">عربي</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="summary-grid">
+    <article class="summary-card revenue">
+      <div class="icon"><i class="fas fa-wallet"></i></div>
+      <div>
+          <label>{{ languageService.translate('Total sales') }}</label>
+        <strong>{{ summary.totalRevenue | currency:'EGP' }}</strong>
+      </div>
+    </article>
+
+    <article class="summary-card cash">
+      <div class="icon"><i class="fas fa-money-bill-wave"></i></div>
+      <div>
+          <label>{{ languageService.translate('Cash') }}</label>
+        <strong>{{ summary.cashRevenue | currency:'EGP' }}</strong>
+      </div>
+    </article>
+
+    <article class="summary-card card">
+      <div class="icon"><i class="fas fa-credit-card"></i></div>
+      <div>
+          <label>{{ languageService.translate('Card / digital') }}</label>
+        <strong>{{ summary.cardRevenue | currency:'EGP' }}</strong>
+      </div>
+    </article>
+
+    <article class="summary-card queue">
+      <div class="icon"><i class="fas fa-receipt"></i></div>
+      <div>
+          <label>{{ languageService.translate('Awaiting payment') }}</label>
+        <strong>{{ summary.pendingOrders }}</strong>
+      </div>
+    </article>
+  </section>
+
+  <section class="manual-order-panel">
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow alt">{{ languageService.translate('WALK-IN ORDER') }}</span>
+        <h2>{{ languageService.translate('Traditional counter order') }}</h2>
+      </div>
+    </div>
+
+    <div class="manual-order-grid">
+      <div class="customer-form">
+        <label>
+          {{ languageService.translate('Customer name') }}
+          <input type="text" [(ngModel)]="customerName" [placeholder]="languageService.translate('Walk-in Customer')" />
+        </label>
+
+        <label>
+          {{ languageService.translate('Phone') }}
+          <input type="tel" [(ngModel)]="customerPhone" [placeholder]="languageService.translate('Optional')" />
+        </label>
+
+        <div class="inline-fields">
+          <label>
+            {{ languageService.translate('Order type') }}
+            <select [(ngModel)]="orderType">
+              <option value="dine-in">{{ languageService.translate('Dine in') }}</option>
+              <option value="takeaway">{{ languageService.translate('Takeaway') }}</option>
+            </select>
+          </label>
+
+          <label>
+            {{ languageService.translate('Payment') }}
+            <select [(ngModel)]="paymentMethod">
+              <option value="cash">{{ languageService.translate('Cash') }}</option>
+              <option value="card">{{ languageService.translate('Card') }}</option>
+              <option value="wallet">{{ languageService.translate('Wallet') }}</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="manual-order-summary">
+        <div class="summary-label">{{ languageService.translate('Current ticket') }}</div>
+        <div class="ticket-items" *ngIf="manualItems.length; else noItems">
+          <div class="ticket-item" *ngFor="let entry of manualItems">
+            <span>{{ entry.item.name }} x {{ entry.quantity }}</span>
+            <strong>{{ entry.item.price * entry.quantity | currency:'EGP' }}</strong>
+            <div class="qty-controls">
+              <button type="button" (click)="updateManualQuantity(entry.item.id, -1)">-</button>
+              <button type="button" (click)="updateManualQuantity(entry.item.id, 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noItems>
+          <div class="empty-ticket">{{ languageService.translate('No items selected yet.') }}</div>
+        </ng-template>
+
+        <div class="ticket-total">
+          <span>{{ languageService.translate('Total') }}</span>
+          <strong>{{ manualOrderTotal | currency:'EGP' }}</strong>
+        </div>
+
+        <button class="action-button submit-order" type="button" [disabled]="!manualItems.length" (click)="submitManualOrder()">
+          <i class="fas fa-check"></i>
+          {{ languageService.translate('Save order') }}
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-selection">
+      <div class="category-tabs">
+        <button type="button" *ngFor="let category of categories" [class.active]="category.id === selectedCategoryId" (click)="selectedCategoryId = category.id">
+          {{ languageService.translate(category.name) }}
+        </button>
+      </div>
+
+      <div class="menu-items-grid" *ngIf="activeCategory && availableItems.length; else noAvailableItems">
+        <button type="button" class="menu-item" *ngFor="let item of availableItems" (click)="addItemToManualOrder(item)">
+          <span class="menu-image" [style.backgroundImage]="'url(' + item.image + ')'" *ngIf="item.image"></span>
+          <span class="menu-name">{{ languageService.translate(item.name) }}</span>
+          <span class="menu-price">{{ item.price | currency:'EGP' }}</span>
+        </button>
+      </div>
+
+      <ng-template #noAvailableItems>
+        <div class="empty-state small">
+          <i class="fas fa-cup-hot"></i>
+          <h3>{{ languageService.translate(activeCategory ? 'No items available' : 'No categories available') }}</h3>
+        </div>
+      </ng-template>
+
+    </div>
+  </section>
+
+  <section class="queue-panel">
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow alt">{{ languageService.translate('LIVE TILL') }}</span>
+        <h2>{{ languageService.translate('Orders waiting for payment') }}</h2>
+      </div>
+      <span class="queue-pill"><i class="fas fa-circle"></i> {{ summary.completedOrdersToday }} {{ languageService.translate('paid today') }}</span>
+    </div>
+
+    <div class="order-list" *ngIf="orders.length; else emptyQueue">
+      <article class="order-card" *ngFor="let order of orders">
+        <div class="top-row">
+          <div class="order-meta">
+            <span class="order-tag">{{ languageService.translate('Order') }} #{{ order.orderNumber }}</span>
+            <h3>{{ order.customerName }}</h3>
+          </div>
+          <span class="status-badge" [class.ready]="order.status === 'ready'" [class.pending]="order.status === 'pending'" [class.preparing]="order.status === 'preparing'">
+            {{ languageService.translate(statusLabel(order.status)) }}
+          </span>
+        </div>
+
+        <div class="order-details">
+          <div>
+            <small>{{ languageService.translate('Type') }}</small>
+            <strong>{{ languageService.translate(order.orderType) }}</strong>
+          </div>
+          <div>
+            <small>{{ languageService.translate('Items') }}</small>
+            <strong>{{ order.items.length }}</strong>
+          </div>
+          <div>
+            <small>{{ languageService.translate('Paid by') }}</small>
+            <strong>{{ languageService.translate(order.paymentMethod || 'Not set') }}</strong>
+          </div>
+          <div>
+            <small>{{ languageService.translate('Total') }}</small>
+            <strong>{{ order.total | currency:'EGP' }}</strong>
+          </div>
+        </div>
+
+        <div class="items-list">
+          <span *ngFor="let item of order.items">{{ item.quantity }}x {{ languageService.translate(item.name) }}</span>
+        </div>
+
+        <div class="action-row">
+          <button class="action-button" type="button" (click)="markPaid(order, 'cash')">
+            <i class="fas fa-money-bill-wave"></i> {{ languageService.translate('Cash') }}
+          </button>
+          <button class="action-button alt" type="button" (click)="markPaid(order, 'card')">
+            <i class="fas fa-credit-card"></i> {{ languageService.translate('Card') }}
+          </button>
+          <button class="action-button muted" type="button" (click)="markPaid(order, 'wallet')">
+            <i class="fas fa-wallet"></i> {{ languageService.translate('Wallet') }}
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #emptyQueue>
+      <div class="empty-state">
+        <i class="fas fa-cash-register"></i>
+          <h3>{{ languageService.translate('No orders in the queue') }}</h3>
+          <p>{{ languageService.translate('Completed customer orders and payment requests will appear here.') }}</p>
+      </div>
+    </ng-template>
+  </section>
+</main>
